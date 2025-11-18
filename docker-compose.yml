@@ -1,0 +1,22 @@
+services:
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    hostname: grafana
+    networks:
+      - media
+    environment:
+      - PUID=126
+      - PGID=1001
+      - TZ=America/New_York
+    user: "126:1001"
+    volumes:
+      - /data/config/grafana-config:/var/lib/grafana
+      - /backup/grafana:/backup/grafana
+    ports:
+      - 3000:3000
+    restart: unless-stopped
+networks:
+  media:
+    driver: bridge
+    external: true
